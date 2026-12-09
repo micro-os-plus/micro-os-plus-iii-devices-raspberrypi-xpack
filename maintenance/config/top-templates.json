@@ -1,0 +1,7 @@
+{
+  "descriptiveName": "µOS++ XXX",
+  "permalinkName": "micro-os-plus-xxx-xpack",
+  "preferredName": "µOS++ XXX",
+  "skipCiTests": true,
+  "skipMeson": true
+}
