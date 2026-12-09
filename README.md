@@ -1,13 +1,13 @@
-[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/micro-os-plus-xxx-xpack)](https://github.com/micro-os-plus/micro-os-plus-xxx-xpack/blob/xpack/package.json)
-[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-xxx-xpack)](https://github.com/micro-os-plus/micro-os-plus-xxx-xpack/tags/)
-[![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-xxx-xpack)](https://github.com/micro-os-plus/micro-os-plus-xxx-xpack/blob/xpack/LICENSE)
+[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/blob/xpack/package.json)
+[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/tags/)
+[![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/blob/xpack/LICENSE)
 
-# A source code library with XXX ... (an xpm/npm package)
+# A source code library with IIIe Raspberry Pi Devices ... (an xpm/npm package)
 
 This project provides the source code for ...
 
 The open-source project is hosted on GitHub as
-[micro-os-plus/micro-os-plus-xxx-xpack](https://github.com/micro-os-plus/micro-os-plus-xxx-xpack).
+[micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack).
 
 ## Maintainer info
 
@@ -60,9 +60,9 @@ This source code library can be installed as a sub-folder below `xpacks` with:
 cd my-project
 xpm init # Add a package.json if not already present
 
-xpm install github:micro-os-plus/micro-os-plus-xxx-xpack#v0.1.0 --save-dev --copy
+xpm install github:micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack#v0.1.0 --save-dev --copy
 
-ls -l xpacks/@micro-os-plus/micro-os-plus-xxx
+ls -l xpacks/@micro-os-plus/micro-os-plus-iii-devices-raspberrypi
 ```
 
 Note: On Windows use `dir` and back-slashes.
@@ -90,8 +90,8 @@ cd my-project
 git init # Unless already a Git project
 mkdir -p xpacks
 
-git submodule add https://github.com/micro-os-plus/micro-os-plus-xxx-xpack.git \
-  xpacks/@micro-os-plus/micro-os-plus-xxx
+git submodule add https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git \
+  xpacks/@micro-os-plus/micro-os-plus-iii-devices-raspberrypi
 ```
 
 ## Branches
@@ -115,7 +115,7 @@ The ...
 
 ### Status
 
-The **micro-os-plus-xxx** source library is fully functional
+The **micro-os-plus-iii-devices-raspberrypi** source library is fully functional
 and is used in ...
 
 ### Build & integration info
@@ -157,12 +157,12 @@ The source files to be added to the build are in the src subfolders:
 
 #### CMake
 
-To integrate the **micro-os-plus-xxx** source library
+To integrate the **micro-os-plus-iii-devices-raspberrypi** source library
 into a CMake application,
 add the test folders to the build:
 
 ```cmake
-add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-xxx")
+add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-devices-raspberrypi")
 ```
 
 The result is an interface library that can be added as an application

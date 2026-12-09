@@ -1,5 +1,5 @@
-[![GitHub issues](https://img.shields.io/github/issues/micro-os-plus/micro-os-plus-xxx-xpack.svg)](https://github.com/micro-os-plus/micro-os-plus-xxx-xpack/issues/)
-[![GitHub pulls](https://img.shields.io/github/issues-pr/micro-os-plus/micro-os-plus-xxx-xpack.svg)](https://github.com/micro-os-plus/micro-os-plus-xxx-xpack/pulls)
+[![GitHub issues](https://img.shields.io/github/issues/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.svg)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/issues/)
+[![GitHub pulls](https://img.shields.io/github/issues-pr/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.svg)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/pulls)
 
 # Maintainer info
 
@@ -7,28 +7,28 @@
 
 The project is hosted on GitHub:
 
-- <https://github.com/micro-os-plus/micro-os-plus-xxx-xpack.git>
+- <https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git>
 
 To clone the stable branch (`xpack`), run the following commands in a
 terminal (on Windows use the _Git Bash_ console):
 
 ```sh
-rm -rf ~/Work/micro-os-plus/micro-os-plus-xxx-xpack.git && \
+rm -rf ~/Work/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git && \
 mkdir -p ~/Work/xpack-3rd-party && \
 git clone \
-  https://github.com/micro-os-plus/micro-os-plus-xxx-xpack.git \
-  ~/Work/micro-os-plus/micro-os-plus-xxx-xpack.git
+  https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git \
+  ~/Work/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git
 ```
 
 For development purposes, clone the `xpack-development` branch:
 
 ```sh
-rm -rf ~/Work/micro-os-plus/micro-os-plus-xxx-xpack.git && \
+rm -rf ~/Work/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git && \
 mkdir -p ~/Work/xpack-3rd-party && \
 git clone \
   --branch xpack-development \
-  https://github.com/micro-os-plus/micro-os-plus-xxx-xpack.git \
-  ~/Work/micro-os-plus/micro-os-plus-xxx-xpack.git
+  https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git \
+  ~/Work/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git
 ```
 
 ## Prerequisites
@@ -44,7 +44,7 @@ There are no fixed releases, the project aims to follow the upstream releases.
 
 ### Check Git
 
-In the `micro-os-plus/micro-os-plus-xxx-xpack` Git repo:
+In the `micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack` Git repo:
 
 - switch to the `xpack-development` branch
 - if needed, merge the `xpack` branch
@@ -61,7 +61,7 @@ for example `1.0.0-pre`.
 
 Check GitHub issues and pull requests:
 
-- <https://github.com/micro-os-plus/micro-os-plus-xxx-xpack/issues/>
+- <https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/issues/>
 
 and fix them; assign them to a milestone (like `1.0.0`).
 

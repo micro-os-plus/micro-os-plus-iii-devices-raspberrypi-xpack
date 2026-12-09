@@ -1,7 +1,7 @@
 {
-  "descriptiveName": "µOS++ XXX",
-  "permalinkName": "micro-os-plus-xxx-xpack",
-  "preferredName": "µOS++ XXX",
+  "descriptiveName": "µOS++ IIIe Raspberry Pi Devices",
+  "permalinkName": "micro-os-plus-iii-devices-raspberrypi-xpack",
+  "preferredName": "µOS++ IIIe Raspberry Pi Devices",
   "skipCiTests": true,
   "skipMeson": true
 }

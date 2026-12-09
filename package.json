@@ -1,7 +1,7 @@
 {
-  "name": "@micro-os-plus/micro-os-plus-xxx",
+  "name": "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi",
   "version": "0.1.0",
-  "description": "A source code library with XXX",
+  "description": "A source code library with IIIe Raspberry Pi Devices",
   "keywords": [
     "xpack",
     "micro-os-plus",
@@ -15,11 +15,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/micro-os-plus/micro-os-plus-xxx-xpack.git"
+    "url": "git+https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git"
   },
-  "homepage": "https://micro-os-plus.github.io/micro-os-plus-xxx-xpack/",
+  "homepage": "https://micro-os-plus.github.io/micro-os-plus-iii-devices-raspberrypi-xpack/",
   "bugs": {
-    "url": "https://github.com/micro-os-plus/micro-os-plus-xxx-xpack/issues"
+    "url": "https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/issues"
   },
   "$dependenciesUrls": {
     "del-cli": "https://www.npmjs.com/package/del-cli",
