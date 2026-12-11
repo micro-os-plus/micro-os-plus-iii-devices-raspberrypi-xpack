@@ -2,6 +2,19 @@
   "descriptiveName": "µOS++ IIIe Raspberry Pi Devices",
   "permalinkName": "micro-os-plus-iii-devices-raspberrypi-xpack",
   "preferredName": "µOS++ IIIe Raspberry Pi Devices",
+  "githubActionsNodeVersions": [
+    "24"
+  ],
+  "githubActionsOses": [
+    "ubuntu-24.04",
+    "ubuntu-24.04-arm",
+    "macos-15-intel",
+    "macos-15",
+    "windows-2025"
+  ],
+  "githubActionsXpmVersions": [
+    "0.23.2"
+  ],
   "skipCiTests": true,
   "skipMeson": true
 }

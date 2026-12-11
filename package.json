@@ -17,7 +17,7 @@
     "type": "git",
     "url": "git+https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git"
   },
-  "homepage": "https://micro-os-plus.github.io/micro-os-plus-iii-devices-raspberrypi-xpack/",
+  "homepage": "https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack#readme",
   "bugs": {
     "url": "https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/issues"
   },
@@ -33,7 +33,7 @@
   "devDependencies": {
     "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "del-cli": "^8.0.1",
-    "glob": "^14.0.4",
+    "glob": "^15.0.0",
     "json": "^11.0.0",
     "json5": "^2.2.3",
     "jsonc-parser": "^3.3.1",
@@ -46,13 +46,17 @@
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
     "npm-ci": "npm ci",
-    "npm-pack": "npm pack",
+    "npm-pack": "npm pack --dry-run",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
     "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
     "git-pull-helper": "git -C ${HOME}/Work/micro-os-plus/build-helper-xpack.git pull",
     "deep-clean": "del-cli node_modules package-lock.json *.tgz",
-    "postversion": "git push origin --all && git push origin --tags"
+    "postversion": "git push origin --all && git push origin --tags",
+    "clang-format": "node maintenance/scripts/clang-format.mjs",
+    "cmake-format": "node maintenance/scripts/cmake-format.mjs",
+    "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
+    "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\""
   },
   "xpack": {
     "minimumXpmRequired": "0.23.2",
@@ -65,7 +69,7 @@
       "clang-format": "node maintenance/scripts/clang-format.mjs",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs",
       "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs xcdl-package.json*",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\"",
       "prettier": "prettier maintenance/scripts tests/scripts --write --config maintenance/config/.prettierrc.json --ignore-path maintenance/config/.prettierignore"
     }
   },
