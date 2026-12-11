@@ -2,9 +2,9 @@
 [![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/tags/)
 [![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/blob/xpack/LICENSE)
 
-# A source code library with IIIe Raspberry Pi Devices ... (an xpm/npm package)
+# A source code library with Raspberry Pi devices support for µOS++ IIIe (an xpm/npm package)
 
-This project provides the source code for ...
+This project provides the support code for the Raspberry Pi devices, like interrupt vectors, second stage bootloader, boot ROM image block, system clock, linker scripts, etc.
 
 The open-source project is hosted on GitHub as
 [micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack).
@@ -111,12 +111,52 @@ into `xpack`.
 
 ### Overview
 
-The ...
+The package defines the devices used by the µOS++ IIIe applications
+running on the Raspberry Pi microcontrollers, with the Arm Cortex-M port
+(`@micro-os-plus/micro-os-plus-iii-cortexm`):
+
+- `include/cmsis_device.h` - the CMSIS device header, included by
+  µOS++ IIIe; it selects the vendor header from the device macro;
+- `src/rp2040/vectors-rp2040.c` and `src/rp2350-arm/vectors-rp2350.c` -
+  the interrupt vectors tables;
+- `src/rp2040/bs2_default_padded_checksummed.S` - the second stage
+  bootloader of the Pico SDK, for the W25Q080 flash of the
+  Raspberry Pi Pico;
+- `src/rp2350-arm/embedded-block-rp2350-arm.c` - the image definition
+  block (`IMAGE_DEF`), which the RP2350 boot ROM requires in the first
+  4 KB of the flash;
+- `src/system-clock.cpp` - the `system_clock` driver, which brings the
+  system clock up to the frequency used by default by the Pico SDK
+  (125 MHz on the RP2040 and 150 MHz on the RP2350, from a 12 MHz
+  crystal), directly on the registers;
+- `src/system-rp2xxx.cpp` - the CMSIS `SystemInit()` and
+  `SystemCoreClockUpdate()`;
+- `src/exception-handlers.cpp` - the `SysTick_Handler()`, which calls
+  the RTOS `os_systick_handler()`;
+- `linker-scripts/rp2040/sections-flash.ld` and
+  `linker-scripts/rp2350-arm/sections-flash.ld` - the sections of the
+  applications running from the external flash.
+
+No Pico SDK library is used; from the SDK only the header files are
+used: the CMSIS headers (the CMSIS-Core 6 stub of the SDK, for which
+the vendor headers were generated), the register definitions, and, for
+the RP2350, the definitions of the boot ROM blocks.
 
 ### Status
 
-The **micro-os-plus-iii-devices-raspberrypi** source library is fully functional
-and is used in ...
+The RP2040 (Cortex-M0+) is functional, and is used by the
+`raspberry-pi-pico` platform of the µOS++ IIIe tests.
+
+The Arm cores of the RP2350 (Cortex-M33) are functional, and are used
+by the `raspberry-pi-pico-2-arm` platform of the µOS++ IIIe tests.
+
+The sources of the RISC-V cores of the RP2350 (`src/rp2350-riscv` and
+`include/micro-os-plus/rp2350-riscv`: the image definition block with
+the entry point, the debugger entry point, and a minimal trap handler),
+and the RISC-V branch of `src/system-clock.cpp`, are updated to µOS++
+IIIe and compile, but are not part of the build: µOS++ IIIe has no
+RISC-V port yet, which must provide the reset code (`reset_entry`), the
+stack (`__stack`), the linker script, and the interrupts.
 
 ### Build & integration info
 
@@ -136,24 +176,101 @@ For other build systems, consider the following details:
 The following folders should be passed to the compiler during the build:
 
 - `include`
+- `xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Core/Include`
+
+and, for the RP2040:
+
+- `xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Device/RP2040/Include`
+- `xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2040/hardware_regs/include`
+
+or, for the Arm cores of the RP2350:
+
+- `xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Device/RP2350/Include`
+- `xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2350/hardware_regs/include`
+- `xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/common/boot_picobin_headers/include`
+
+Do not add the `arm-cmsis-core` headers to the same build; the vendor
+headers require the CMSIS version of the Pico SDK.
 
 #### Source files
 
-The source files to be added to the build are in the src subfolders:
+The source files to be added to the build, for the RP2040, are:
 
-- `src/main.cpp`
+- `src/exception-handlers.cpp`
+- `src/rp2040/bs2_default_padded_checksummed.S`
+- `src/rp2040/vectors-rp2040.c`
+- `src/system-clock.cpp`
+- `src/system-rp2xxx.cpp`
+
+and, for the Arm cores of the RP2350:
+
+- `src/exception-handlers.cpp`
+- `src/rp2350-arm/embedded-block-rp2350-arm.c`
+- `src/rp2350-arm/vectors-rp2350.c`
+- `src/system-clock.cpp`
+- `src/system-rp2xxx.cpp`
 
 #### Preprocessor definitions
 
-- none
+One of the following must be defined by the platform, for all the
+sources:
+
+- `MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2040` - selects the RP2040;
+- `MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2350_ARM` - selects the Arm
+  cores of the RP2350.
 
 #### Compiler options
 
 - `-std=c++20` or higher for C++ sources
+- `-mcpu=cortex-m0plus -mthumb -mfloat-abi=soft` for the RP2040
+- `-mcpu=cortex-m33 -mthumb -mfloat-abi=hard` (or `softfp`) for the
+  RP2350
+
+#### Linker scripts
+
+The platform defines the memory regions (`FLASH`, `RAM`, `SCRATCH_X`,
+and `SCRATCH_Y`), since the size of the flash depends on the board, and
+links the sections of the device after them:
+
+```sh
+-T mem.ld -T linker-scripts/rp2040/sections-flash.ld
+-T mem.ld -T linker-scripts/rp2350-arm/sections-flash.ld
+```
+
+The heap extends to the end of `RAM`; the main stack takes `SCRATCH_X`
+and `SCRATCH_Y`, which must not hold any other section.
+
+#### Startup hooks
+
+The platform brings the clock up in the µOS++ IIIe startup hooks:
+
+```c++
+#include <micro-os-plus/devices-raspberry-pi/system-clock.h>
+
+#include <cmsis-plus/rtos/os-hooks.h>
+
+#include <cmsis_device.h>
+
+void
+os_startup_initialize_hardware_early (void)
+{
+  system_clock.initialise ();
+}
+
+void
+os_startup_initialize_hardware (void)
+{
+  SystemCoreClockUpdate ();
+}
+```
 
 #### Dependencies
 
-- none
+- `@micro-os-plus/micro-os-plus-iii` (the RTOS, which provides the
+  startup code and the exception handlers)
+- `@micro-os-plus/micro-os-plus-iii-cortexm` (the Cortex-M port; the
+  `micro-os-plus::architecture` alias must point to it)
+- `@xpack-3rd-party/raspberrypi-pico-sdk` (only the header files)
 
 #### CMake
 
@@ -171,9 +288,22 @@ dependency with:
 ```cmake
 target_link_libraries(your-target PRIVATE
 
-  ...
+  micro-os-plus::iii-device-raspberrypi-rp2040
 )
 ```
+
+or, for the Arm cores of the RP2350:
+
+```cmake
+target_link_libraries(your-target PRIVATE
+
+  micro-os-plus::iii-device-raspberrypi-rp2350-arm
+)
+```
+
+The include folders of the Pico SDK are relative to
+`${CMAKE_SOURCE_DIR}/xpacks`, so the SDK must be installed in the
+`xpacks` folder of the top project.
 
 ### Examples
 

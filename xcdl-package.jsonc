@@ -1,0 +1,75 @@
+{
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2022-2026 Liviu Ionescu. All rights reserved.",
+  "description": "Raspberry Pi device components for µOS++ IIIe",
+  "cdlComponents": [
+    // The RP2040 and the Arm cores of the RP2350 are ported to µOS++
+    // IIIe. The sources of the RISC-V cores of the RP2350
+    // (`src/rp2350-riscv` and `include/micro-os-plus/rp2350-riscv`) are
+    // not exported, since µOS++ IIIe has no RISC-V port yet.
+    {
+      "id": "micro-os-plus.iii.device.raspberrypi-rp2040",
+      "display": "RP2040",
+      "description": "The Raspberry Pi RP2040 (Cortex-M0+) device definitions",
+      "publicIncludeFolders": [
+        "include",
+        // The CMSIS-Core 6 stub of the Pico SDK, for which RP2040.h was
+        // generated; do not mix it with the arm-cmsis-core package.
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Core/Include",
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Device/RP2040/Include",
+        // The header-only register bit-field definitions.
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2040/hardware_regs/include"
+      ],
+      "sourceFiles": [
+        "src/exception-handlers.cpp",
+        "src/rp2040/bs2_default_padded_checksummed.S",
+        "src/rp2040/vectors-rp2040.c",
+        "src/system-clock.cpp",
+        "src/system-rp2xxx.cpp"
+      ],
+      "$comment": "The platform defines MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2040, and links linker-scripts/rp2040/sections-flash.ld after its own memory map.",
+      "dependencies": [
+        "micro-os-plus.architecture"
+        // The Pico SDK headers, from the consumer's xpacks folder.
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.device"
+      ]
+      // "defaultDefine": "MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2040",
+    },
+    {
+      "id": "micro-os-plus.iii.device.raspberrypi-rp2350-arm",
+      "display": "RP2350 Arm",
+      "description": "The Raspberry Pi RP2350 (Cortex-M33 cores) device definitions",
+      "publicIncludeFolders": [
+        "include",
+        // The CMSIS-Core 6 stub of the Pico SDK, for which RP2350.h was
+        // generated; do not mix it with the arm-cmsis-core package.
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Core/Include",
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Device/RP2350/Include",
+        // The header-only register bit-field definitions.
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2350/hardware_regs/include",
+        // The header-only definitions of the boot ROM image blocks.
+        "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/common/boot_picobin_headers/include"
+      ],
+      "sourceFiles": [
+        "src/exception-handlers.cpp",
+        "src/rp2350-arm/embedded-block-rp2350-arm.c",
+        "src/rp2350-arm/vectors-rp2350.c",
+        "src/system-clock.cpp",
+        "src/system-rp2xxx.cpp"
+      ],
+      "$comment": "The platform defines MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2350_ARM, and links linker-scripts/rp2350-arm/sections-flash.ld after its own memory map.",
+      "dependencies": [
+        "micro-os-plus.architecture"
+        // The Pico SDK headers, from the consumer's xpacks folder.
+      ],
+      "implementedInterfaces": [
+        "micro-os-plus.device"
+      ]
+      // "defaultDefine": "MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2350_ARM",
+    }
+  ]
+}
