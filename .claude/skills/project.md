@@ -17,4 +17,17 @@ Breaking Changes, Documentation Updates, and Paths (see
 A skill folder may also have its own `project.md`, for the rules of that
 skill only; it takes precedence over this file.
 
-<!-- TODO: add more content -->
+## Files Not to Review
+
+`src/rp2040/bs2_default_padded_checksummed.S` is a third-party file of
+Raspberry Pi; it is not reviewed, reformatted, or documented. Reviews
+make sense for the rest of the package.
+
+## Tests
+
+This overrides the default.
+
+- The package is exercised by the `raspberry-pi-pico` and
+  `raspberry-pi-pico-2-arm` platforms of `rtos/tests`, on the physical
+  boards, only after the user confirms that the board is connected. See
+  `.claude/project.md`.
