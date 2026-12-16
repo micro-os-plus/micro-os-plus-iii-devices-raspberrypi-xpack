@@ -31,7 +31,7 @@
       ],
       "$comment": "The platform defines MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2040, and links linker-scripts/rp2040/sections-flash.ld after its own memory map.",
       "dependencies": [
-        "micro-os-plus.architecture"
+        "micro-os-plus.iii.architecture.cortexm"
         // The Pico SDK headers, from the consumer's xpacks folder.
       ],
       "implementedInterfaces": [
@@ -63,7 +63,7 @@
       ],
       "$comment": "The platform defines MICRO_OS_PLUS_DEVICE_RASPBERRYPI_RP2350_ARM, and links linker-scripts/rp2350-arm/sections-flash.ld after its own memory map.",
       "dependencies": [
-        "micro-os-plus.architecture"
+        "micro-os-plus.iii.architecture.cortexm"
         // The Pico SDK headers, from the consumer's xpacks folder.
       ],
       "implementedInterfaces": [

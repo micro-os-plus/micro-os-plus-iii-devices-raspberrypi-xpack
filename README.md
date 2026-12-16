@@ -269,7 +269,7 @@ os_startup_initialize_hardware (void)
 - `@micro-os-plus/micro-os-plus-iii` (the RTOS, which provides the
   startup code and the exception handlers)
 - `@micro-os-plus/micro-os-plus-iii-cortexm` (the Cortex-M port; the
-  `micro-os-plus::architecture` alias must point to it)
+  build links its `micro-os-plus::iii-architecture-cortexm` target)
 - `@xpack-3rd-party/raspberrypi-pico-sdk` (only the header files)
 
 #### CMake

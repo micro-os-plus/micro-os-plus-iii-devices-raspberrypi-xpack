@@ -26,14 +26,6 @@
 
 # -----------------------------------------------------------------------------
 
-# https://cmake.org/cmake/help/v3.20/
-cmake_minimum_required (VERSION 3.20)
-project (
-  micro-os-plus-micro-os-plus-iii-devices-raspberrypi
-  DESCRIPTION "A source code library with IIIe Raspberry Pi Devices"
-  LANGUAGES C CXX ASM
-)
-
 # To access the optional functions, include the
 # `cmake/micro-os-plus-build-helper.cmake` file from the
 # `@micro-os-plus/build-helper` package.
@@ -50,22 +42,38 @@ endif ()
 
 # -----------------------------------------------------------------------------
 
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (
+    FATAL_ERROR
+      "micro-os-plus-micro-os-plus-iii-devices-raspberrypi requires CMake 3.20 or later;"
+      "found ${CMAKE_VERSION}"
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+
+# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Interface libraries are the main targets, which consumers (like embedded
 # applications) link against. It defines the public API and properties of the
 # library; sources are propagated to and compiled by each consumer.
 
-# The Raspberry Pi RP2040 (Cortex-M0+) device definitions.
-
-# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
 # Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
 # properties up to targets that link against it; PUBLIC does both.
+
+# -----------------------------------------------------------------------------
+
+# The Raspberry Pi RP2040 (Cortex-M0+) device definitions.
+
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part.
 add_library (
-  micro-os-plus-iii-device-raspberrypi-rp2040-interface INTERFACE
+  micro-os-plus-iii-device-raspberrypi-rp2040-public-interface INTERFACE
   EXCLUDE_FROM_ALL
 )
 
 target_include_directories (
-  micro-os-plus-iii-device-raspberrypi-rp2040-interface
+  micro-os-plus-iii-device-raspberrypi-rp2040-public-interface
   INTERFACE
     "include"
     "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Core/Include"
@@ -73,8 +81,19 @@ target_include_directories (
     "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2040/hardware_regs/include"
 )
 
+target_link_libraries (
+  micro-os-plus-iii-device-raspberrypi-rp2040-public-interface
+  INTERFACE "micro-os-plus-iii-architecture-cortexm-public-interface"
+)
+
+# The private part.
+add_library (
+  micro-os-plus-iii-device-raspberrypi-rp2040-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
 target_sources (
-  micro-os-plus-iii-device-raspberrypi-rp2040-interface
+  micro-os-plus-iii-device-raspberrypi-rp2040-private-interface
   INTERFACE "src/exception-handlers.cpp"
             "src/rp2040/bs2_default_padded_checksummed.S"
             "src/rp2040/vectors-rp2040.c"
@@ -82,12 +101,30 @@ target_sources (
             "src/system-rp2xxx.cpp"
 )
 
+# The full interface library.
+add_library (
+  micro-os-plus-iii-device-raspberrypi-rp2040-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-raspberrypi-rp2040-interface
-  INTERFACE "micro-os-plus::architecture"
+  INTERFACE micro-os-plus-iii-device-raspberrypi-rp2040-public-interface
+            micro-os-plus-iii-device-raspberrypi-rp2040-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-raspberrypi-rp2040-interface
+  INTERFACE "micro-os-plus::iii-architecture-cortexm"
 )
 
 if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-raspberrypi-rp2040-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-raspberrypi-rp2040-private-interface
+  )
   xpack_display_target_lists (
     micro-os-plus-iii-device-raspberrypi-rp2040-interface
   )
@@ -118,16 +155,16 @@ message (
 
 # The Raspberry Pi RP2350 (Cortex-M33 cores) device definitions.
 
-# https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
-# Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
-# properties up to targets that link against it; PUBLIC does both.
+# The XCDL definitions are split into two libraries, one public and one private.
+
+# The public part.
 add_library (
-  micro-os-plus-iii-device-raspberrypi-rp2350-arm-interface INTERFACE
+  micro-os-plus-iii-device-raspberrypi-rp2350-arm-public-interface INTERFACE
   EXCLUDE_FROM_ALL
 )
 
 target_include_directories (
-  micro-os-plus-iii-device-raspberrypi-rp2350-arm-interface
+  micro-os-plus-iii-device-raspberrypi-rp2350-arm-public-interface
   INTERFACE
     "include"
     "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/rp2_common/cmsis/stub/CMSIS/Core/Include"
@@ -136,8 +173,19 @@ target_include_directories (
     "${CMAKE_SOURCE_DIR}/xpacks/@xpack-3rd-party/raspberrypi-pico-sdk/src/common/boot_picobin_headers/include"
 )
 
+target_link_libraries (
+  micro-os-plus-iii-device-raspberrypi-rp2350-arm-public-interface
+  INTERFACE "micro-os-plus-iii-architecture-cortexm-public-interface"
+)
+
+# The private part.
+add_library (
+  micro-os-plus-iii-device-raspberrypi-rp2350-arm-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
 target_sources (
-  micro-os-plus-iii-device-raspberrypi-rp2350-arm-interface
+  micro-os-plus-iii-device-raspberrypi-rp2350-arm-private-interface
   INTERFACE "src/exception-handlers.cpp"
             "src/rp2350-arm/embedded-block-rp2350-arm.c"
             "src/rp2350-arm/vectors-rp2350.c"
@@ -145,12 +193,30 @@ target_sources (
             "src/system-rp2xxx.cpp"
 )
 
+# The full interface library.
+add_library (
+  micro-os-plus-iii-device-raspberrypi-rp2350-arm-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
+
 target_link_libraries (
   micro-os-plus-iii-device-raspberrypi-rp2350-arm-interface
-  INTERFACE "micro-os-plus::architecture"
+  INTERFACE micro-os-plus-iii-device-raspberrypi-rp2350-arm-public-interface
+            micro-os-plus-iii-device-raspberrypi-rp2350-arm-private-interface
+)
+
+target_link_libraries (
+  micro-os-plus-iii-device-raspberrypi-rp2350-arm-interface
+  INTERFACE "micro-os-plus::iii-architecture-cortexm"
 )
 
 if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-raspberrypi-rp2350-arm-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-device-raspberrypi-rp2350-arm-private-interface
+  )
   xpack_display_target_lists (
     micro-os-plus-iii-device-raspberrypi-rp2350-arm-interface
   )
