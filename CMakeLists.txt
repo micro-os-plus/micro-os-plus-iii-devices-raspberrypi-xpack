@@ -45,7 +45,7 @@ endif ()
 if (CMAKE_VERSION VERSION_LESS 3.20)
   message (
     FATAL_ERROR
-      "micro-os-plus-micro-os-plus-iii-devices-raspberrypi requires CMake 3.20 or later;"
+      "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi requires CMake 3.20 or later;"
       "found ${CMAKE_VERSION}"
   )
 endif ()

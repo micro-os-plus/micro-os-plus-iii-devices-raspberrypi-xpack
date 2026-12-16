@@ -113,7 +113,7 @@ into `xpack`.
 
 The package defines the devices used by the µOS++ IIIe applications
 running on the Raspberry Pi microcontrollers, with the Arm Cortex-M port
-(`@micro-os-plus/micro-os-plus-iii-cortexm`):
+(`@micro-os-plus/micro-os-plus-iii-architecture-cortexm`):
 
 - `include/cmsis_device.h` - the CMSIS device header, included by
   µOS++ IIIe; it selects the vendor header from the device macro;
@@ -266,9 +266,9 @@ os_startup_initialize_hardware (void)
 
 #### Dependencies
 
-- `@micro-os-plus/micro-os-plus-iii` (the RTOS, which provides the
+- `@micro-os-plus/micro-os-plus-iii-rtos` (the RTOS, which provides the
   startup code and the exception handlers)
-- `@micro-os-plus/micro-os-plus-iii-cortexm` (the Cortex-M port; the
+- `@micro-os-plus/micro-os-plus-iii-architecture-cortexm` (the Cortex-M port; the
   build links its `micro-os-plus::iii-architecture-cortexm` target)
 - `@xpack-3rd-party/raspberrypi-pico-sdk` (only the header files)
 

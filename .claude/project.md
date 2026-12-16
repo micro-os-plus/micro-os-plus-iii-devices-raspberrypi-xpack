@@ -12,7 +12,7 @@ Where a rule here contradicts `CLAUDE.md`, the rule here applies.
 ## Project overview
 
 The package defines the Raspberry Pi devices for µOS++ IIIe, with the
-Arm Cortex-M port (`@micro-os-plus/micro-os-plus-iii-cortexm`). It is a
+Arm Cortex-M port (`@micro-os-plus/micro-os-plus-iii-architecture-cortexm`). It is a
 submodule of the µOS++ IIIe Suite (`targets/devices/raspberrypi`); the
 rules of the suite are in its `.claude/project.md`.
 
