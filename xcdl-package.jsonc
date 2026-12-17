@@ -11,7 +11,7 @@
     // not exported, since µOS++ IIIe has no RISC-V port yet.
     {
       "id": "micro-os-plus.iii.device.raspberrypi-rp2040",
-      "display": "RP2040",
+      "display": "µOS++ IIIe RP2040",
       "description": "The Raspberry Pi RP2040 (Cortex-M0+) device definitions",
       "publicIncludeFolders": [
         "include",
@@ -41,7 +41,7 @@
     },
     {
       "id": "micro-os-plus.iii.device.raspberrypi-rp2350-arm",
-      "display": "RP2350 Arm",
+      "display": "µOS++ IIIe RP2350 Arm",
       "description": "The Raspberry Pi RP2350 (Cortex-M33 cores) device definitions",
       "publicIncludeFolders": [
         "include",

@@ -2,7 +2,7 @@
 [![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/tags/)
 [![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/blob/xpack/LICENSE)
 
-# A source code library with Raspberry Pi devices support for µOS++ IIIe (an xpm/npm package)
+# A source code library with the µOS++ IIIe Raspberry Pi devices (an xpm/npm package)
 
 This project provides the support code for the Raspberry Pi devices, like interrupt vectors, second stage bootloader, boot ROM image block, system clock, linker scripts, etc.
 
