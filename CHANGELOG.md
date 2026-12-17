@@ -6,8 +6,16 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-17
+
+- 7c0be7a regenerate top commons
+- 59dbd15 follow the rename of the Cortex-M package
+- d0e2cce regenerate top commons
+
 ## 2026-12-16
 
+- 58d8f2b CHANGELOG: update
+- 7674d8e regenerate top commons
 - d7c8290 prepare the next release
 - cdd509f regenerate top commons
 - 7c60532 cmake template: put message() on its own line
