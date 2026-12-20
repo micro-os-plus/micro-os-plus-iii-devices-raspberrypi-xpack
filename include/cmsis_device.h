@@ -58,6 +58,7 @@
 #elif defined(__GNUC__) // GCC only, since Clang is handled above.
 #if defined(__cplusplus)
 #pragma GCC diagnostic ignored "-Wuseless-cast"
+#pragma GCC diagnostic ignored "-Wvolatile"
 #endif // defined(__cplusplus)
 #endif // defined(__clang__)
 
@@ -91,6 +92,7 @@
 #pragma GCC diagnostic ignored "-Warith-conversion"
 #if defined(__cplusplus)
 #pragma GCC diagnostic ignored "-Wuseless-cast"
+#pragma GCC diagnostic ignored "-Wvolatile"
 #endif // defined(__cplusplus)
 #endif // defined(__clang__)
 
