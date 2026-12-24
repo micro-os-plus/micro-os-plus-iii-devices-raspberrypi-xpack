@@ -1,6 +1,6 @@
 {
   "name": "@micro-os-plus/micro-os-plus-iii-devices-raspberrypi",
-  "version": "1.0.0",
+  "version": "1.0.1-pre",
   "description": "A source code library with the µOS++ IIIe Raspberry Pi devices",
   "keywords": [
     "xpack",

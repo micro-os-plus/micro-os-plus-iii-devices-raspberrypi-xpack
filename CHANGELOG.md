@@ -6,8 +6,16 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-20
+
+- 2808569 avoid the compound volatile assignments
+
 ## 2026-12-17
 
+- 80d1bc0 README-MAINTAINER.md: use npm run npm-pack
+- aa645f3 align the description and the component names
+- 6a042ac 1.0.0
+- 3aed8e9 prepare v1.0.0
 - 7c0be7a regenerate top commons
 - 59dbd15 follow the rename of the Cortex-M package
 - d0e2cce regenerate top commons
